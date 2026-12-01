@@ -1,7 +1,7 @@
 <?php
 /* layout.php — shared header, navigation, footer and reusable HTML blocks (cards, rows, badges). */
 
-const USER_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="#111" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>';
+const USER_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 
 /**
  * Prints <html> ... <main-opening>. $opts:
@@ -84,9 +84,9 @@ function page_footer(string $root = '', array $scripts = []): void
       <li><a href="<?= e($root) ?>profile.php#bookings">My Bookings</a></li>
     </ul></div>
     <div class="footer-col"><h2>Find Us</h2><div class="social">
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#87806e" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#87806e"/></svg></a>
-      <a href="https://web.telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M5.5 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2-.1-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9z" fill="#87806e"/></svg></a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M13.2 19v-6.2h2.1l.4-2.5h-2.5V8.7c0-.7.3-1.2 1.3-1.2h1.3V5.3c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.5h2.1V19z" fill="#87806e"/></svg></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#14213d" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#14213d"/></svg></a>
+      <a href="https://web.telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M5.5 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2-.1-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9z" fill="#14213d"/></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M13.2 19v-6.2h2.1l.4-2.5h-2.5V8.7c0-.7.3-1.2 1.3-1.2h1.3V5.3c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.5h2.1V19z" fill="#14213d"/></svg></a>
     </div></div>
     <div class="footer-brand">Online Library</div>
   </div>
