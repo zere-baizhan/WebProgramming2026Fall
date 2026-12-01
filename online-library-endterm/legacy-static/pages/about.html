@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Online Library</title>
+<meta name="description" content="About the Online Library, how it works, FAQ and contacts.">
+<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-auth="user">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../index.html"><img src="../images/logo.svg" alt="" width="30" height="30"><span>Online Library</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">HOME</a></li>
+        <li><a href="../pages/catalog.html">CATALOG</a></li>
+        <li><a href="../pages/catalog.html?format=ebook">E-BOOKS</a></li>
+        <li><a href="../pages/catalog.html?format=paper">PAPER BOOKS</a></li>
+        <li><a href="../pages/about.html">ABOUT</a></li>
+        <li class="admin-only" hidden><a href="../admin.html">ADMIN</a></li>
+      </ul>
+      <div class="nav-user">
+        <a class="user-link" href="../profile.html" title="My profile"><span class="visually-hidden">My profile:</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="#111" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><span class="user-name"></span></a>
+        <button class="btn-logout" type="button">LOGOUT</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">About</li></ol></nav>
+    <div class="prose" style="padding-bottom:40px">
+      <section id="about"><h1 class="page-title">About us</h1>
+        <p>Online Library is a catalog of books with search and a simple lending service. Readers can look through paper books and e-books, see whether a book is available, and borrow it or reserve it for a later date.</p>
+        <p>This website is a student project made for the Web Programming course.</p></section>
+      <section id="how"><h2>How it works</h2>
+        <ol class="steps">
+          <li>Register an account or log in.</li>
+          <li>Find a book in the <a class="link" href="catalog.html">catalog</a> using search and filters.</li>
+          <li>Open the book page and press <strong>Borrow now</strong> or <strong>Reserve</strong>.</li>
+          <li>Fill in the form and confirm. The librarian will update the status of your booking.</li>
+          <li>Follow all your bookings in your <a class="link" href="../profile.html#bookings">profile</a>.</li>
+        </ol></section>
+      <section id="faq"><h2>FAQ</h2>
+        <details><summary>What is the difference between “Borrow” and “Reserve”?</summary><p>“Borrow” starts today. “Reserve” holds the book for a date up to 30 days ahead.</p></details>
+        <details><summary>For how long can I keep a book?</summary><p>You choose a loan period of 7, 14, 21 or 28 days in the booking form.</p></details>
+        <details><summary>What if all paper copies are taken?</summary><p>You can reserve the book for a later date or read the e-book if one exists.</p></details>
+      </section>
+      <section id="contact"><h2>Contact</h2>
+        <p>Email: library@example.com<br>Phone: +7 000 000 00 00<br>Address: City, Street 1 (placeholder)</p></section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h2>Explore</h2><ul>
+      <li><a href="../pages/about.html#about">About Us</a></li>
+      <li><a href="../pages/about.html#how">How It Works</a></li>
+      <li><a href="../pages/catalog.html">Catalog</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Help</h2><ul>
+      <li><a href="../pages/about.html#faq">FAQ</a></li>
+      <li><a href="../pages/about.html#contact">Contact</a></li>
+      <li><a href="../profile.html#bookings">My Bookings</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Find Us</h2><div class="social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#87806e" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#87806e"/></svg></a>
+      <a href="https://web.telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M5.5 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2-.1-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9z" fill="#87806e"/></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M13.2 19v-6.2h2.1l.4-2.5h-2.5V8.7c0-.7.3-1.2 1.3-1.2h1.3V5.3c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.5h2.1V19z" fill="#87806e"/></svg></a>
+    </div></div>
+    <div class="footer-brand">Online Library</div>
+  </div>
+  <p class="copyright">© 2026 Student Project</p>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/validation.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

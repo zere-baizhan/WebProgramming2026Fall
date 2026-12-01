@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Online Library</title>
+<meta name="description" content="Online Library — catalog of books, search, borrowing and reservation.">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="" data-auth="user">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="30" height="30"><span>Online Library</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="pages/catalog.html">CATALOG</a></li>
+        <li><a href="pages/catalog.html?format=ebook">E-BOOKS</a></li>
+        <li><a href="pages/catalog.html?format=paper">PAPER BOOKS</a></li>
+        <li><a href="pages/about.html">ABOUT</a></li>
+        <li class="admin-only" hidden><a href="admin.html">ADMIN</a></li>
+      </ul>
+      <div class="nav-user">
+        <a class="user-link" href="profile.html" title="My profile"><span class="visually-hidden">My profile:</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="#111" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><span class="user-name"></span></a>
+        <button class="btn-logout" type="button">LOGOUT</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-greeting" id="greeting"></p>
+        <h1 id="hero-h">Online Library</h1>
+        <p class="lead">Browse the catalog, search by title, author or genre, and borrow or reserve paper books and e-books in a few clicks.</p>
+        <form class="search-form" id="home-search" role="search">
+          <label class="visually-hidden" for="home-q">Search books</label>
+          <input type="search" id="home-q" name="q" placeholder="Search by title, author or genre…">
+          <button class="btn" type="submit">SEARCH</button>
+        </form>
+        <div class="hero-actions"><a class="btn btn-primary" href="pages/catalog.html">GET STARTED</a></div>
+      </div>
+      <div class="hero-covers" aria-hidden="true"><div class="col"><img src="images/books/book-1.svg" alt=""><img src="images/books/book-4.svg" alt=""><img src="images/books/book-7.svg" alt=""></div><div class="col"><img src="images/books/book-2.svg" alt=""><img src="images/books/book-5.svg" alt=""><img src="images/books/book-8.svg" alt=""></div><div class="col"><img src="images/books/book-3.svg" alt=""><img src="images/books/book-6.svg" alt=""><img src="images/books/book-9.svg" alt=""></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feat-h">
+    <div class="container">
+      <h2 id="feat-h" class="visually-hidden">Features</h2>
+      <ul class="features">
+        <li class="feature"><span class="num">1</span><h3>Search the catalog</h3><p>Find a book by title, author, genre or format.</p></li>
+        <li class="feature"><span class="num">2</span><h3>Borrow or reserve</h3><p>Take a book today or reserve it for a later date.</p></li>
+        <li class="feature"><span class="num">3</span><h3>Follow your bookings</h3><p>See the status and the return date in your profile.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg)" aria-labelledby="pop-h">
+    <div class="container">
+      <div class="section-head"><h2 id="pop-h">POPULAR BOOKS</h2><a class="btn btn-small" href="pages/catalog.html">see all</a></div>
+      <div class="card-grid" id="popular"></div>
+    </div>
+  </section>
+
+  <section class="section section-light" aria-labelledby="new-h">
+    <div class="container">
+      <div class="section-head"><h2 id="new-h">NEW ARRIVAL</h2><a class="btn btn-small" id="new-more" href="pages/catalog.html">see more</a></div>
+      <div class="feature-book" id="new-release"></div>
+    </div>
+  </section>
+
+  <section class="section section-tan" aria-labelledby="auth-h">
+    <div class="container">
+      <div class="section-head"><h2 id="auth-h">POPULAR AUTHORS</h2><a class="btn btn-small" href="pages/catalog.html">see all</a></div>
+      <ul class="authors" id="authors"></ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rev-h">
+    <div class="container">
+      <h2 id="rev-h">READERS ABOUT BOOKS</h2>
+      <div class="review-list">
+        <article class="review-item"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="#111" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg></div>
+          <div><h3>Reader name</h3><p class="about">About: book title</p>
+          <p>Sample text. A short opinion of a reader about a book from the library will be placed here.</p></div></article>
+        <article class="review-item reverse"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="#111" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg></div>
+          <div><h3>Reader name</h3><p class="about">About: book title</p>
+          <p>Sample text. A short opinion of a reader about a book from the library will be placed here.</p></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h2>Explore</h2><ul>
+      <li><a href="pages/about.html#about">About Us</a></li>
+      <li><a href="pages/about.html#how">How It Works</a></li>
+      <li><a href="pages/catalog.html">Catalog</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Help</h2><ul>
+      <li><a href="pages/about.html#faq">FAQ</a></li>
+      <li><a href="pages/about.html#contact">Contact</a></li>
+      <li><a href="profile.html#bookings">My Bookings</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Find Us</h2><div class="social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#87806e" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#87806e"/></svg></a>
+      <a href="https://web.telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M5.5 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2-.1-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9z" fill="#87806e"/></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M13.2 19v-6.2h2.1l.4-2.5h-2.5V8.7c0-.7.3-1.2 1.3-1.2h1.3V5.3c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.5h2.1V19z" fill="#87806e"/></svg></a>
+    </div></div>
+    <div class="footer-brand">Online Library</div>
+  </div>
+  <p class="copyright">© 2026 Student Project</p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

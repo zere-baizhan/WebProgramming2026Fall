@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin panel — Online Library</title>
+<meta name="description" content="Administrator panel.">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="" data-auth="admin">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="30" height="30"><span>Online Library</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="pages/catalog.html">CATALOG</a></li>
+        <li><a href="pages/catalog.html?format=ebook">E-BOOKS</a></li>
+        <li><a href="pages/catalog.html?format=paper">PAPER BOOKS</a></li>
+        <li><a href="pages/about.html">ABOUT</a></li>
+        <li class="admin-only" hidden><a href="admin.html">ADMIN</a></li>
+      </ul>
+      <div class="nav-user">
+        <a class="user-link" href="profile.html" title="My profile"><span class="visually-hidden">My profile:</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="none" stroke="#111" stroke-width="3"/><path d="M10 39c2-8 8-11 14-11s12 3 14 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><span class="user-name"></span></a>
+        <button class="btn-logout" type="button">LOGOUT</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="admin">
+    <aside class="admin-side" aria-label="Admin menu">
+      <h2>Admin panel</h2>
+      <ul>
+        <li><button type="button" data-tab="dashboard">Dashboard</button></li>
+        <li><button type="button" data-tab="users">Users</button></li>
+        <li><button type="button" data-tab="books">Books</button></li>
+        <li><button type="button" data-tab="bookings">Bookings</button></li>
+        <li><a href="index.html">Back to site</a></li>
+        <li><button type="button" id="admin-logout">Logout</button></li>
+      </ul>
+    </aside>
+    <div class="admin-main">
+      <section id="panel-dashboard"><h1>Dashboard</h1><div class="stats" id="stats"></div></section>
+
+      <section id="panel-users" hidden><h1>Users</h1>
+        <div class="table-wrap"><table><caption class="visually-hidden">Registered users</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Role</th><th scope="col">Registered</th></tr></thead>
+          <tbody id="users-body"></tbody></table></div></section>
+
+      <section id="panel-books" hidden>
+        <div class="admin-toolbar"><h1>Books</h1><button class="btn btn-primary" type="button" id="add-book" style="font-size:1.05rem">+ ADD BOOK</button></div>
+        <div class="table-wrap"><table><caption class="visually-hidden">Books in the catalog</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Author</th><th scope="col">Genres</th><th scope="col">Format</th><th scope="col">Copies</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="books-body"></tbody></table></div></section>
+
+      <section id="panel-bookings" hidden><h1>Bookings</h1>
+        <div class="table-wrap"><table><caption class="visually-hidden">All bookings</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">User</th><th scope="col">Book</th><th scope="col">Format / type</th><th scope="col">Dates</th><th scope="col">Status</th></tr></thead>
+          <tbody id="bookings-body"></tbody></table></div></section>
+    </div>
+  </div>
+
+  <dialog id="book-dialog" aria-labelledby="dialog-title">
+    <form id="book-form" novalidate>
+      <h2 id="dialog-title">Add book</h2>
+      <input type="hidden" name="id">
+      <div class="form-alert" role="alert"></div>
+      <div class="field"><label for="a-title">Title <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-title" name="title" aria-required="true" ><p class="error" id="a-title-error" role="alert"></p></div>
+      <div class="field"><label for="a-author">Author <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-author" name="author" aria-required="true" ><p class="error" id="a-author-error" role="alert"></p></div>
+      <div class="field"><label for="a-genres">Genres <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-genres" name="genres" aria-required="true" ><p class="hint" id="a-genres-hint">Separate several genres with commas, e.g. Classic, Drama.</p><p class="error" id="a-genres-error" role="alert"></p></div>
+      <div class="field-row"><div class="field"><label for="a-year">Year <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-year" name="year" aria-required="true" min="1000" step="1"><p class="error" id="a-year-error" role="alert"></p></div><div class="field"><label for="a-country">Country <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-country" name="country" aria-required="true" ><p class="error" id="a-country-error" role="alert"></p></div></div>
+      <div class="field-row"><div class="field"><label for="a-pages">Pages <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-pages" name="pages" aria-required="true" min="1" step="1"><p class="error" id="a-pages-error" role="alert"></p></div><div class="field"><label for="a-copies">Free paper copies <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-copies" name="copies" aria-required="true" min="0" step="1"><p class="hint" id="a-copies-hint">Changes automatically with bookings (Pending, Confirmed and Borrowed hold a copy; Returned and Cancelled give it back). You can also set it manually.</p><p class="error" id="a-copies-error" role="alert"></p></div></div>
+      <div class="field" id="formats-field"><span class="label">Formats <span class="req" aria-hidden="true">*</span></span>
+        <div class="check-group"><label class="check"><input type="checkbox" name="paper" value="paper"> Paper</label>
+        <label class="check"><input type="checkbox" name="ebook" value="ebook"> E-book</label>
+        <label class="check"><input type="checkbox" name="audio" value="1"> Has audiobook</label></div>
+        <p class="error" role="alert"></p></div>
+      <div class="field-row"><div class="field"><label for="a-rating">Rating (0–5) <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-rating" name="rating" aria-required="true" min="0" max="5" step="0.1"><p class="error" id="a-rating-error" role="alert"></p></div></div>
+      <div class="field"><label for="a-description">Description <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="a-description" name="description"></textarea><p class="error" role="alert"></p></div>
+      <div class="dialog-actions"><button class="btn" type="button" id="cancel-book">CANCEL</button><button class="btn btn-primary" type="submit" style="font-size:1.05rem">SAVE</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="del-title">
+    <h2 id="del-title">Delete book?</h2>
+    <p>Are you sure you want to delete “<strong id="delete-name"></strong>”? This cannot be undone.</p>
+    <div class="dialog-actions"><button class="btn" type="button" id="delete-no">CANCEL</button><button class="btn btn-danger" type="button" id="delete-yes">DELETE</button></div>
+  </dialog>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h2>Explore</h2><ul>
+      <li><a href="pages/about.html#about">About Us</a></li>
+      <li><a href="pages/about.html#how">How It Works</a></li>
+      <li><a href="pages/catalog.html">Catalog</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Help</h2><ul>
+      <li><a href="pages/about.html#faq">FAQ</a></li>
+      <li><a href="pages/about.html#contact">Contact</a></li>
+      <li><a href="profile.html#bookings">My Bookings</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Find Us</h2><div class="social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#87806e" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#87806e"/></svg></a>
+      <a href="https://web.telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M5.5 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2-.1-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9z" fill="#87806e"/></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M13.2 19v-6.2h2.1l.4-2.5h-2.5V8.7c0-.7.3-1.2 1.3-1.2h1.3V5.3c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.5h2.1V19z" fill="#87806e"/></svg></a>
+    </div></div>
+    <div class="footer-brand">Online Library</div>
+  </div>
+  <p class="copyright">© 2026 Student Project</p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

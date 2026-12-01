@@ -1,0 +1,7 @@
+# Do not list folders, do not expose the configuration file
+Options -Indexes
+<Files "config.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</Files>

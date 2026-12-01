@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Picture of Dorian Gray — placeholder cover">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3a2a"/><stop offset="1" stop-color="#2d3a2a" stop-opacity=".75"/></linearGradient></defs>
+<rect width="300" height="450" fill="url(#g)"/>
+<rect x="14" y="14" width="272" height="422" fill="none" stroke="#cdb24a" stroke-width="2" opacity=".8"/>
+<text text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="28" fill="#cdb24a"><tspan x="150" y="116">The Picture</tspan><tspan x="150" y="150">of Dorian</tspan><tspan x="150" y="184">Gray</tspan></text>
+<text x="150" y="396" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="1" fill="#cdb24a">OSCAR WILDE</text>
+</svg>
