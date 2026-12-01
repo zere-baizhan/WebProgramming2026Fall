@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Time Machine — placeholder cover">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d1f2b"/><stop offset="1" stop-color="#3d1f2b" stop-opacity=".75"/></linearGradient></defs>
+<rect width="300" height="450" fill="url(#g)"/>
+<rect x="14" y="14" width="272" height="422" fill="none" stroke="#e0b47a" stroke-width="2" opacity=".8"/>
+<text text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" fill="#e0b47a"><tspan x="150" y="130">The Time</tspan><tspan x="150" y="170">Machine</tspan></text>
+<text x="150" y="396" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="1" fill="#e0b47a">H. G. WELLS</text>
+</svg>

@@ -41,6 +41,80 @@ INSERT INTO books (id,author_id,title,publish_year,pages,description,cover,has_p
 
 INSERT INTO book_genres (book_id,genre_id) VALUES (1,1),(1,2),(2,1),(2,3),(3,1),(3,3),(3,4),(4,5),(4,1),(5,1),(5,6),(6,1),(6,6),(6,7),(7,1),(7,2),(7,6),(8,1),(8,3),(8,6),(9,1),(9,2),(9,6),(10,1),(10,8);
 
+-- More books (11–50): classics in the public domain, so the catalog has several pages
+INSERT INTO authors (id,name,country) VALUES
+(11,'Mark Twain','United States'),
+(12,'Jules Verne','France'),
+(13,'H. G. Wells','United Kingdom'),
+(14,'Edgar Allan Poe','United States'),
+(15,'Alexandre Dumas','France'),
+(16,'Victor Hugo','France'),
+(17,'Herman Melville','United States'),
+(18,'Lewis Carroll','United Kingdom'),
+(19,'Anton Chekhov','Russia'),
+(20,'Nikolai Gogol','Russia'),
+(21,'Ivan Turgenev','Russia'),
+(22,'Alexander Pushkin','Russia'),
+(23,'Emily Brontë','United Kingdom'),
+(24,'Thomas Hardy','United Kingdom'),
+(25,'Jack London','United States'),
+(26,'F. Scott Fitzgerald','United States'),
+(27,'Abai Kunanbayev','Kazakhstan'),
+(28,'Gustave Flaubert','France'),
+(29,'Mikhail Lermontov','Russia'),
+(30,'Louisa May Alcott','United States'),
+(31,'Wilkie Collins','United Kingdom'),
+(32,'Daniel Defoe','United Kingdom'),
+(33,'Jonathan Swift','Ireland'),
+(34,'Miguel de Cervantes','Spain'),
+(35,'Franz Kafka','Czechia');
+
+INSERT INTO genres (id,name) VALUES (9,'Fantasy'),(10,'Satire'),(11,'Poetry');
+
+INSERT INTO books (id,author_id,title,publish_year,pages,description,cover,has_paper,has_ebook,has_audio,copies,added_at) VALUES
+(11,1,'Persuasion',1817,272,'Eight years after breaking off her engagement, Anne Elliot meets Captain Wentworth again and has to face what she gave up.','book-11.svg',1,1,0,2,'2026-08-01'),
+(12,1,'Emma',1815,474,'A clever and confident young woman plays matchmaker for her friends and slowly realises how little she understands her own heart.','book-12.svg',1,1,1,1,'2026-08-03'),
+(13,4,'The Hound of the Baskervilles',1902,256,'A legend of a demonic hound haunts the Baskerville family, and Sherlock Holmes is called to the foggy moors of Devon.','book-13.svg',1,1,1,4,'2026-08-06'),
+(14,4,'A Study in Scarlet',1887,188,'The first meeting of Sherlock Holmes and Dr. Watson, and a murder in London whose roots lie far away in America.','book-14.svg',0,1,1,0,'2026-08-08'),
+(15,5,'Oliver Twist',1838,608,'An orphan escapes a workhouse and falls into a gang of young pickpockets in the dark streets of London.','book-15.svg',1,1,0,2,'2026-08-11'),
+(16,5,'A Tale of Two Cities',1859,489,'Lives in London and Paris become tied together during the French Revolution, when loyalty and sacrifice are put to the test.','book-16.svg',1,0,0,1,'2026-08-13'),
+(17,6,'The Brothers Karamazov',1880,824,'Three brothers and their cruel father: a story of faith, doubt, freedom and a murder that divides the family.','book-17.svg',1,1,1,2,'2026-08-15'),
+(18,6,'The Idiot',1869,656,'The kind and honest Prince Myshkin returns to Russia and finds that goodness can be dangerous in a world of money and pride.','book-18.svg',1,1,0,0,'2026-08-18'),
+(19,7,'War and Peace',1869,1225,'Russian families live through the Napoleonic wars, searching for love, purpose and peace in a changing world.','book-19.svg',1,1,1,3,'2026-08-20'),
+(20,7,'The Death of Ivan Ilyich',1886,114,'A successful judge falls ill and, facing death, looks back at a life that was correct but empty.','book-20.svg',0,1,1,0,'2026-08-23'),
+(21,10,'Strange Case of Dr Jekyll and Mr Hyde',1886,144,'A respected London doctor experiments with a potion that releases the darkest side of his personality.','book-21.svg',1,1,1,2,'2026-08-25'),
+(22,11,'Adventures of Huckleberry Finn',1884,366,'Huck runs away from home and travels down the Mississippi on a raft with Jim, a man escaping slavery.','book-22.svg',1,1,1,3,'2026-08-27'),
+(23,11,'The Adventures of Tom Sawyer',1876,274,'A mischievous boy in a small town on the Mississippi finds adventure, treasure and trouble.','book-23.svg',1,1,0,2,'2026-08-30'),
+(24,12,'Twenty Thousand Leagues Under the Seas',1870,426,'A professor and his companions become prisoners on the submarine Nautilus of the mysterious Captain Nemo.','book-24.svg',1,1,1,2,'2026-09-01'),
+(25,12,'Around the World in Eighty Days',1872,256,'The precise Englishman Phileas Fogg bets his fortune that he can travel around the world in just eighty days.','book-25.svg',1,1,1,3,'2026-09-04'),
+(26,13,'The Time Machine',1895,118,'An inventor travels to the year 802,701 and discovers what has become of humanity.','book-26.svg',1,1,0,1,'2026-09-06'),
+(27,13,'The War of the Worlds',1898,192,'Martians land in England and attack with heat rays and fighting machines, and nobody seems able to stop them.','book-27.svg',1,1,1,2,'2026-09-08'),
+(28,14,'The Tell-Tale Heart and Other Stories',1843,240,'Dark short stories about guilt, madness and fear, including The Tell-Tale Heart and The Fall of the House of Usher.','book-28.svg',0,1,1,0,'2026-09-11'),
+(29,15,'The Count of Monte Cristo',1844,1276,'Betrayed and imprisoned for years, Edmond Dantès escapes, finds a hidden treasure and plans his revenge.','book-29.svg',1,1,1,2,'2026-09-13'),
+(30,15,'The Three Musketeers',1844,700,'Young d''Artagnan comes to Paris and joins Athos, Porthos and Aramis in adventures, duels and court intrigues.','book-30.svg',1,1,0,1,'2026-09-16'),
+(31,16,'Les Misérables',1862,1463,'The former convict Jean Valjean tries to build an honest life while the inspector Javert hunts him across France.','book-31.svg',1,1,1,1,'2026-09-18'),
+(32,17,'Moby-Dick',1851,635,'Captain Ahab leads the crew of the Pequod on an obsessive hunt for the great white whale.','book-32.svg',1,1,0,1,'2026-09-20'),
+(33,18,'Alice''s Adventures in Wonderland',1865,192,'Alice follows a white rabbit down a hole into a strange world of talking animals, riddles and nonsense.','book-33.svg',1,1,1,3,'2026-09-23'),
+(34,19,'The Cherry Orchard',1904,96,'An aristocratic family returns to its estate, which must be sold, and cannot accept that the old life is over.','book-34.svg',1,1,0,2,'2026-09-25'),
+(35,20,'Dead Souls',1842,432,'The mysterious Chichikov travels across Russia buying the names of dead serfs in a sharp satire on provincial life.','book-35.svg',1,0,0,1,'2026-09-28'),
+(36,21,'Fathers and Sons',1862,244,'The young nihilist Bazarov rejects every tradition and clashes with the older generation.','book-36.svg',1,1,0,0,'2026-09-30'),
+(37,22,'Eugene Onegin',1833,240,'A novel in verse about a bored young aristocrat who rejects the love of Tatiana and regrets it too late.','book-37.svg',1,1,1,2,'2026-10-02'),
+(38,23,'Wuthering Heights',1847,416,'The wild love between Heathcliff and Catherine destroys two families on the Yorkshire moors.','book-38.svg',1,1,1,2,'2026-10-05'),
+(39,24,'Tess of the d''Urbervilles',1891,518,'A young country woman struggles against fate and the double standards of Victorian society.','book-39.svg',0,1,0,0,'2026-10-07'),
+(40,25,'The Call of the Wild',1903,172,'The dog Buck is stolen from his home and taken to the Yukon, where he must learn the law of the wild.','book-40.svg',1,1,1,3,'2026-10-10'),
+(41,26,'The Great Gatsby',1925,180,'Mysterious millionaire Jay Gatsby throws grand parties on Long Island, hoping to win back the woman he loves.','book-41.svg',1,1,1,2,'2026-10-12'),
+(42,27,'Book of Words',1909,160,'Forty-five short philosophical essays by the great Kazakh poet about education, work, honesty and the future of his people.','book-42.svg',1,1,1,4,'2026-10-14'),
+(43,28,'Madame Bovary',1857,384,'Bored with provincial life, Emma Bovary looks for the passion she read about in novels, with tragic results.','book-43.svg',1,1,0,1,'2026-10-17'),
+(44,29,'A Hero of Our Time',1840,208,'The story of Pechorin, a clever and cold young officer in the Caucasus who brings misfortune to everyone around him.','book-44.svg',1,1,1,2,'2026-10-19'),
+(45,30,'Little Women',1868,449,'Four sisters, Meg, Jo, Beth and Amy, grow up during the American Civil War and follow very different dreams.','book-45.svg',1,1,1,2,'2026-10-22'),
+(46,31,'The Moonstone',1868,528,'A precious Indian diamond disappears on the night of a birthday party, and several narrators try to solve the mystery.','book-46.svg',1,1,0,1,'2026-10-24'),
+(47,32,'Robinson Crusoe',1719,320,'After a shipwreck, a sailor survives alone for years on a desert island and builds a new life there.','book-47.svg',1,1,1,3,'2026-10-26'),
+(48,33,'Gulliver''s Travels',1726,306,'The ship''s surgeon Lemuel Gulliver visits lands of tiny people, giants and talking horses in a satire on human nature.','book-48.svg',1,1,0,2,'2026-10-29'),
+(49,34,'Don Quixote',1605,1072,'An old gentleman who has read too many books about knights sets out with his squire Sancho Panza to fight injustice.','book-49.svg',1,1,1,1,'2026-10-31'),
+(50,35,'The Metamorphosis',1915,104,'Gregor Samsa wakes up one morning transformed into a giant insect, and his family has to decide what to do with him.','book-50.svg',0,1,1,0,'2026-11-03');
+
+INSERT INTO book_genres (book_id,genre_id) VALUES (11,1),(11,2),(12,1),(12,2),(13,5),(13,1),(14,5),(14,7),(15,1),(15,6),(15,7),(16,1),(16,6),(17,1),(17,6),(17,7),(18,1),(18,6),(19,1),(19,6),(20,1),(20,6),(21,1),(21,3),(22,1),(22,8),(23,1),(23,8),(24,4),(24,8),(25,8),(26,4),(27,4),(27,3),(28,3),(28,1),(29,1),(29,8),(30,8),(30,1),(31,1),(31,6),(32,1),(32,8),(33,9),(33,1),(34,6),(35,10),(35,1),(36,1),(36,6),(37,11),(37,2),(38,1),(38,2),(38,6),(39,1),(39,6),(40,8),(41,1),(41,6),(42,1),(43,1),(43,6),(44,1),(44,8),(45,1),(45,6),(46,5),(46,1),(47,8),(47,1),(48,10),(48,8),(49,1),(49,10),(49,8),(50,6),(50,9);
+
 INSERT INTO booking_statuses (id,name,holds_copy) VALUES (1,'Pending',1),(2,'Confirmed',1),(3,'Borrowed',1),(4,'Returned',0),(5,'Cancelled',0);
 
 INSERT INTO bookings (id,user_id,book_id,status_id,format,type,start_date,days,return_date,pickup_time,note,copy_held,created_at) VALUES
