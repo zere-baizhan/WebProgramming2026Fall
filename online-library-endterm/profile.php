@@ -97,7 +97,7 @@ page_header('My profile — Online Library');
         </div>
         <div class="<?= field_class($errors, 'email') ?>"><label for="e-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="e-email" name="email" value="<?= e($old['email']) ?>" aria-required="true" maxlength="120"><?= field_error($errors, 'email', 'e-email') ?></div>
         <div class="field-row">
-          <div class="<?= field_class($errors, 'phone') ?>"><label for="e-phone">Phone number (optional)</label><input type="tel" id="e-phone" name="phone" value="<?= e($old['phone']) ?>"><?= field_error($errors, 'phone', 'e-phone') ?></div>
+          <div class="<?= field_class($errors, 'phone') ?>"><label for="e-phone">Phone number (optional)</label><input type="tel" id="e-phone" name="phone" value="<?= e($old['phone']) ?>" maxlength="25"><?= field_error($errors, 'phone', 'e-phone') ?></div>
           <div class="<?= field_class($errors, 'dob') ?>"><label for="e-dob">Date of birth (optional)</label><input type="date" id="e-dob" name="dob" value="<?= e($old['dob']) ?>"><?= field_error($errors, 'dob', 'e-dob') ?></div>
         </div>
         <button class="btn btn-primary" type="submit">SAVE CHANGES</button>

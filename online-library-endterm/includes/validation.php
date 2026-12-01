@@ -43,6 +43,7 @@ function v_phone(string $v): string
 {
     $v = trim($v);
     if ($v === '') return '';
+    if (mb_strlen($v) > 25) return 'Phone number is too long (25 characters maximum).';
     $digits = preg_replace('/\D/', '', $v);
     if (!preg_match('/^\+?[0-9\s\-()]+$/', $v) || strlen($digits) < 10 || strlen($digits) > 15) return 'Please enter a valid phone number (10–15 digits).';
     return '';

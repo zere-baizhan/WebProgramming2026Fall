@@ -60,6 +60,10 @@ check('T04', 'Registration with an already used email is rejected', strpos($r['b
 $r = $user->post("$base/register.php", ['csrf_token' => token($user, "$base/register.php"), 'firstName' => 'Test', 'lastName' => 'User', 'email' => $email, 'password' => 'password1', 'confirm' => 'password1']);
 check('T05', 'Valid registration creates the account and logs in (redirect to home)', $r['code'] === 302 && strpos($r['loc'], 'index.php') !== false, "HTTP {$r['code']} {$r['loc']}");
 
+$phoneCase = ['csrf_token' => $t, 'firstName' => 'Test', 'lastName' => 'User', 'email' => 'phone' . time() . '@example.com', 'password' => 'Pass1wd!', 'confirm' => 'Pass1wd!', 'phone' => '+7 (700) 000 - 00 - 00 - 00'];
+$r = $guest->post("$base/register.php", $phoneCase);
+check('T55', 'Too long phone number gives a validation message, not a server error (boundary)', $r['code'] === 200 && strpos($r['body'], 'Phone number is too long') !== false, "HTTP {$r['code']}");
+
 $r = login($other, $base, 'demo@library.kz', 'wrongpass');
 check('T06', 'Login with a wrong password shows an error', strpos($r['body'], 'Incorrect password') !== false);
 $r = login($other, $base, 'nobody@library.kz', 'whatever1');

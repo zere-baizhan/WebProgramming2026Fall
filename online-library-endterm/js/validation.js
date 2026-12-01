@@ -37,6 +37,7 @@
     var v = String(value || '').trim();
     if (v === '') return '';
     var digits = v.replace(/\D/g, '');
+    if (v.length > 25) return 'Phone number is too long (25 characters maximum).';
     if (!/^\+?[0-9\s\-()]+$/.test(v) || digits.length < 10 || digits.length > 15) return 'Please enter a valid phone number (10–15 digits).';
     return '';
   };

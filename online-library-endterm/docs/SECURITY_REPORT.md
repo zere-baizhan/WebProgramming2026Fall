@@ -44,4 +44,4 @@ non-existing user separately. In a production system a single generic message wo
 | IDOR | foreign booking confirmation / cancel | 404 / 403 |
 | Logout by link | `GET logout.php` | Nothing happens |
 
-Result: **54 of 54 automated checks passed.**
+Result: **55 of 55 automated checks passed.**

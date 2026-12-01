@@ -1,7 +1,7 @@
 # Test cases — Online Library
 
 All cases were executed on a fresh import of `schema.sql` + `seed.sql`.
-Cases marked **auto** are run by `php tests/run_tests.php <url>` (54 checks, all passed); cases marked **manual** are done in the browser (JavaScript).
+Cases marked **auto** are run by `php tests/run_tests.php <url>` (55 checks, all passed); cases marked **manual** are done in the browser (JavaScript).
 
 | ID | Type | Area | Steps | Expected result | Result |
 |----|------|------|-------|-----------------|--------|
@@ -44,9 +44,10 @@ Cases marked **auto** are run by `php tests/run_tests.php <url>` (54 checks, all
 | TC37 | manual | JS: profile | Press *Cancel* on a Pending booking | Confirmation dialog → row becomes "Cancelled" without reload | Pass |
 | TC38 | manual | JS: admin | Change a booking status in the select | Badge updates, toast message; on a server error the old value is restored | Pass |
 | TC39 | manual | Responsive | Open the site at 390 px width | Menu becomes a burger, no horizontal scrolling on any page | Pass |
+| TC40 | boundary | Registration | Phone `+7 (700) 000 - 00 - 00 - 00` (more than 25 characters) | Validation message "Phone number is too long", no server error (auto T55) | Pass |
 
 ## Errors and edge cases handled (explanations)
 1. **Last paper copy requested twice at the same time.** `create_booking()` runs in a transaction and locks the book row with `SELECT … FOR UPDATE`, so the second request waits, sees `copies = 0` and is refused with a message instead of creating a negative stock.
-2. **Database is unavailable / SQL error.** A global exception handler (`includes/bootstrap.php`) logs the technical message to the server log and shows a neutral "Something went wrong" page (or `{"ok":false,"error":…}` for API calls). No SQL, paths or passwords are shown to the visitor.
+2. **Database is unavailable / SQL error.** A global exception handler (`includes/bootstrap.php`) logs the technical message to the server log and shows a friendly stand-alone "Oops! Something went wrong" page (it does not need the database and does not mention it) (or `{"ok":false,"error":…}` for API calls). No SQL, paths or passwords are shown to the visitor.
 3. **Session expired or forged request.** Every state-changing request needs a CSRF token; a missing/wrong token gives HTTP 403. Guests calling an API get JSON `401`, and the JavaScript wrapper (`Lib.postJson`) redirects to the login page.
 4. **Server rejects what JavaScript allowed.** If the admin changes a status that is impossible (no free copy), the server answers 409; the page restores the previous value in the select and shows the error toast.

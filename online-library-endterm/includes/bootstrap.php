@@ -66,11 +66,21 @@ function fail_with_error(Throwable $ex): void
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => false, 'error' => 'Server error. Please try again later.'], JSON_UNESCAPED_UNICODE);
     } else {
-        $detail = !empty($CONFIG['debug']) ? '<pre>' . e($ex->getMessage()) . '</pre>' : '';
-        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Server error</title>'
-           . '<meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:Georgia,serif;text-align:center;padding:60px">'
-           . '<h1>Something went wrong</h1><p>The server could not complete your request (database or server error). Please try again later.</p>'
-           . $detail . '<p><a href="javascript:history.back()">Go back</a></p></body></html>';
+        // Stand-alone page (no layout / no database calls), so it still works when the database itself is down.
+        $detail = !empty($CONFIG['debug']) ? '<pre class="dbg">' . e($ex->getMessage()) . '</pre>' : '';
+        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+           . '<title>Oops! Something went wrong — Online Library</title><style>'
+           . 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b2d5b;color:#f4f6fb;font-family:"EB Garamond",Georgia,serif;padding:24px;box-sizing:border-box}'
+           . '.box{max-width:520px;text-align:center}.code{font-size:6rem;font-weight:700;line-height:1;color:#f6c94e;margin:0}'
+           . 'h1{font-size:2.2rem;margin:.3em 0 .4em}p{font-size:1.15rem;line-height:1.5;margin:0 0 1.6em;color:#d6dcec}'
+           . '.line{width:60px;height:3px;background:#f6c94e;margin:0 auto 1.2em;border:0}'
+           . '.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}'
+           . 'a{display:inline-block;padding:12px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1.05rem}'
+           . '.primary{background:#f6c94e;color:#1b2d5b}.primary:hover{background:#e9b52c}.ghost{border:2px solid #f6c94e;color:#f6c94e}.ghost:hover{background:rgba(246,201,78,.12)}'
+           . '.dbg{text-align:left;white-space:pre-wrap;background:rgba(0,0,0,.3);padding:12px;border-radius:8px;font-size:.85rem}</style></head><body><main class="box">'
+           . '<p class="code" aria-hidden="true">Oops!</p><h1>Something went wrong</h1><hr class="line">'
+           . '<p>We couldn&rsquo;t complete your request right now. Please try again in a moment &mdash; if the problem continues, contact the library.</p>'
+           . $detail . '<div class="actions"><a class="primary" href="javascript:location.reload()">TRY AGAIN</a><a class="ghost" href="javascript:history.back()">GO BACK</a></div></main></body></html>';
     }
     exit;
 }
