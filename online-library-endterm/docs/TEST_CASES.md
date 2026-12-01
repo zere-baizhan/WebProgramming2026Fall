@@ -1,7 +1,7 @@
 # Test cases — Online Library
 
 All cases were executed on a fresh import of `schema.sql` + `seed.sql`.
-Cases marked **auto** are run by `php tests/run_tests.php <url>` (58 checks, all passed); cases marked **manual** are done in the browser (JavaScript).
+Cases marked **auto** are run by `php tests/run_tests.php <url>` (61 checks, all passed); cases marked **manual** are done in the browser (JavaScript).
 
 | ID | Type | Area | Steps | Expected result | Result |
 |----|------|------|-------|-----------------|--------|
@@ -48,9 +48,14 @@ Cases marked **auto** are run by `php tests/run_tests.php <url>` (58 checks, all
 | TC41 | invalid | Registration (password policy) | Password `passwd12` (no uppercase letter, no special symbol) | "Password must contain an uppercase letter, a special symbol…" (auto T56); the checklist under the field shows what is missing (manual) | Pass |
 | TC42 | invalid | Registration (password policy) | Password `Pa ss1w!` | "Password must not contain spaces." (auto T57) | Pass |
 | TC43 | boundary | Registration (password policy) | Password `Pass1w!` (7 characters, all other rules met) | "Password is too short — use at least 8 characters." (auto T58) | Pass |
+| TC44 | security | Login (brute force) | 5 wrong passwords for one account, each from a new browser without cookies; then the right password | "Too many failed attempts…" — the lock is stored in the database (auto T59) | Pass |
+| TC45 | concurrency | Admin CRUD | Admin opens "Edit book" (4 copies in total, 3 on the shelf); a reader borrows one; admin presses Save with the old form | Free copies are recalculated inside the transaction: 2 on the shelf, not 3 (auto T60) | Pass |
+| TC46 | business rule | Admin CRUD | Untick "Paper" for a book that has active paper bookings | Refused: "This book has active paper bookings…" (auto T61) | Pass |
 
 ## Errors and edge cases handled (explanations)
 1. **Last paper copy requested twice at the same time.** `create_booking()` runs in a transaction and locks the book row with `SELECT … FOR UPDATE`, so the second request waits, sees `copies = 0` and is refused with a message instead of creating a negative stock.
 2. **Database is unavailable / SQL error.** A global exception handler (`includes/bootstrap.php`) logs the technical message to the server log and shows a friendly stand-alone "Oops! Something went wrong" page (it does not need the database and does not mention it) (or `{"ok":false,"error":…}` for API calls). No SQL, paths or passwords are shown to the visitor.
 3. **Session expired or forged request.** Every state-changing request needs a CSRF token; a missing/wrong token gives HTTP 403. Guests calling an API get JSON `401`, and the JavaScript wrapper (`Lib.postJson`) redirects to the login page.
 4. **Server rejects what JavaScript allowed.** If the admin changes a status that is impossible (no free copy), the server answers 409; the page restores the previous value in the select and shows the error toast.
+5. **Admin form with stale data.** The edit form now shows the *total* number of paper copies. `save_book()` locks the book row and calculates the free copies as total − copies held by bookings, so a booking made while the form was open is never overwritten. The total cannot be set below the number of copies readers hold right now.
+6. **Client and server rules disagree.** Names accept letters of any alphabet (`\p{L}`) in both PHP and JavaScript; the password limit is 72 *bytes* (the bcrypt limit) in both, so a long Cyrillic password gets the same clear message in the browser and on the server.

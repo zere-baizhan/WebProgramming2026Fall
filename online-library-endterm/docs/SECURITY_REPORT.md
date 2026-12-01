@@ -22,7 +22,7 @@ All of them were removed by moving the logic to PHP + MySQL.
 | **CSRF** | Random token in the session; hidden field in every POST form and `X-CSRF-Token` header for fetch(); compared with `hash_equals`; logout is a POST request | `csrf_*()` functions, all forms |
 | **Broken access control** | `require_login()` / `require_admin()` at the top of every protected page and API on the **server**; role is re-read from the DB for each request | `includes/bootstrap.php` |
 | **IDOR** (access to other users' data) | Booking confirmation and cancellation check `user_id` of the booking; reviews can be deleted only by the owner or admin | `booking_success.php`, `cancel_own_booking()`, `delete_review()` |
-| **Brute force** | 5 wrong logins lock the form for 60 s; failed logins are written to `activity_log` | `login.php` |
+| **Brute force** | Failed logins are written to `activity_log`; 5 failures for one email (or 20 from one IP) in 5 minutes lock the login. The counter is in the database, so clearing cookies does not reset it | `login.php`, `login_locked()` |
 | **Information leakage** | Exceptions are logged, visitors see a neutral message; `includes/`, `database/`, `tests/` and `config.php` are blocked by `.htaccess`; directory listing is off | `fail_with_error()`, `.htaccess` |
 | **Race conditions** | Transactions with row locks (`FOR UPDATE`) for booking and status changes | `create_booking()`, `set_booking_status()` |
 | **Input validation** | Server-side rules for every field (`includes/validation.php`); the same rules in `js/validation.js` for fast feedback only | all forms and APIs |
@@ -44,4 +44,4 @@ non-existing user separately. In a production system a single generic message wo
 | IDOR | foreign booking confirmation / cancel | 404 / 403 |
 | Logout by link | `GET logout.php` | Nothing happens |
 
-Result: **58 of 58 automated checks passed.**
+Result: **61 of 61 automated checks passed.**

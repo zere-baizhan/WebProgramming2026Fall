@@ -14,7 +14,8 @@
     var v = String(value || '').trim();
     if (v === '') return label + ' is required.';
     if (v.length < 2) return label + ' must have at least 2 characters.';
-    if (!/^[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі'’\- ]+$/.test(v)) return label + ' can contain only letters.';
+    if (v.length > 50) return label + ' must have 50 characters or fewer.';
+    if (!/^[\p{L}'’\- ]+$/u.test(v)) return label + ' can contain only letters.';   // any alphabet, same rule as PHP
     return '';
   };
   V.email = function (value) {
@@ -36,7 +37,7 @@
     if (!value) return 'Password is required.';
     var len = Array.from(value).length;
     if (len < 8) return 'Password is too short — use at least 8 characters.';
-    if (len > 72) return 'Password must have 72 characters or fewer.';
+    if (new TextEncoder().encode(value).length > 72) return 'Password is too long (maximum 72 bytes: about 72 Latin or 36 Cyrillic characters).';
     if (/\s/.test(value)) return 'Password must not contain spaces.';
     var names = { upper: 'an uppercase letter', lower: 'a lowercase letter', digit: 'a digit', special: 'a special symbol (e.g. ! @ # $ %)' };
     var missing = V.passwordRules.filter(function (r) { return names[r.key] && !r.test(value); }).map(function (r) { return names[r.key]; });

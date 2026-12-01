@@ -14,9 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
     $old['email'] = $email;
 
-    // simple brute-force protection: 5 wrong attempts lock the form for 60 seconds
-    if (($_SESSION['login_lock'] ?? 0) > time()) {
-        $alert = 'Too many failed attempts. Please wait a minute and try again.';
+    // brute-force protection: 5 wrong attempts for one email (20 from one IP) in 5 minutes lock the login (stored in the DB)
+    if ($email !== '' && login_locked($email, client_ip())) {
+        $alert = 'Too many failed attempts. Please wait a few minutes and try again.';
     } else {
         if ($email === '' && $password === '') $alert = 'Please fill in the form before logging in.';
         if ($m = v_email($email)) $errors['email'] = $m;
@@ -32,17 +32,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
                     db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($password, PASSWORD_DEFAULT), $user['id']]);
                 }
-                unset($_SESSION['login_fails'], $_SESSION['login_lock']);
                 login_user((int)$user['id']);
                 log_action('login', 'User logged in', (int)$user['id']);
                 redirect('index.php');
             }
-            $_SESSION['login_fails'] = ($_SESSION['login_fails'] ?? 0) + 1;
-            if ($_SESSION['login_fails'] >= 5) {
-                $_SESSION['login_lock'] = time() + 60;
-                $_SESSION['login_fails'] = 0;
-            }
-            log_action('login_failed', 'Failed login for ' . $email, null);
+            log_action('login_failed', 'Failed login for ' . strtolower($email), null);
         }
     }
 }

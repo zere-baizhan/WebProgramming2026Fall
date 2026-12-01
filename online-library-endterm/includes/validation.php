@@ -30,7 +30,7 @@ function v_password(string $v): string
 {
     if ($v === '') return 'Password is required.';
     if (mb_strlen($v) < 8) return 'Password is too short — use at least 8 characters.';
-    if (strlen($v) > 72) return 'Password must have 72 characters or fewer.';
+    if (strlen($v) > 72) return 'Password is too long (maximum 72 bytes: about 72 Latin or 36 Cyrillic characters).';   // bcrypt limit
     if (preg_match('/\s/u', $v)) return 'Password must not contain spaces.';
     $missing = [];
     if (!preg_match('/\p{Lu}/u', $v)) $missing[] = 'an uppercase letter';

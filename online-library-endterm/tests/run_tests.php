@@ -35,6 +35,18 @@ function check(string $id, string $name, bool $ok, string $detail = ''): void {
     if ($ok) $pass++; else $fail++;
     printf("[%s] %-4s %s%s\n", $ok ? 'PASS' : 'FAIL', $id, $name, $ok ? '' : "   -> $detail");
 }
+/** Reads the current values of a server-rendered form (inputs + textareas + checked checkboxes). */
+function form_values(string $html): array {
+    $v = [];
+    preg_match_all('/<input[^>]+name="([^"]+)"[^>]*>/', $html, $m, PREG_SET_ORDER);
+    foreach ($m as $x) {
+        if (preg_match('/type="checkbox"/', $x[0]) && strpos($x[0], ' checked') === false) continue;
+        $v[$x[1]] = preg_match('/value="([^"]*)"/', $x[0], $vv) ? html_entity_decode($vv[1], ENT_QUOTES) : '';
+    }
+    preg_match_all('/<textarea[^>]+name="([^"]+)"[^>]*>(.*?)<\/textarea>/s', $html, $m, PREG_SET_ORDER);
+    foreach ($m as $x) $v[$x[1]] = html_entity_decode($x[2], ENT_QUOTES);
+    return $v;
+}
 function login(Client $c, string $base, string $email, string $pw): array {
     $t = token($c, "$base/login.php");
     return $c->post("$base/login.php", ['csrf_token' => $t, 'email' => $email, 'password' => $pw]);
@@ -88,6 +100,10 @@ $r = login($other, $base, 'demo@library.kz', 'demo1234');
 check('T11', 'Login of a reader with the correct password redirects to home', $r['code'] === 302 && strpos($r['loc'], 'index.php') !== false);
 $r = login($admin, $base, 'admin@library.kz', 'admin123');
 check('T12', 'Login of the administrator works', $r['code'] === 302);
+
+for ($i = 0; $i < 5; $i++) login(new Client(), $base, $email, 'Wrong' . $i . 'pw!');      // every attempt from a "new browser"
+$r = login(new Client(), $base, $email, 'Pass1wd!');
+check('T59', 'Brute force: 5 wrong passwords without cookies lock the account (even the right password is refused)', strpos($r['body'], 'Too many failed attempts') !== false, "HTTP {$r['code']}");
 
 echo "== Access control ==\n";
 $r = $guest->get("$base/profile.php");
@@ -176,6 +192,15 @@ $page = $user->get("$base/pages/book.php?id=1");
 check('T46', 'A book with active bookings cannot be deleted', $page['code'] === 200);
 $r = $user->post("$base/admin.php", ['csrf_token' => token($user, "$base/index.php"), 'action' => 'delete_book', 'id' => 2]);
 check('T47', 'A reader cannot delete a book', $r['code'] === 403 && $user->get("$base/pages/book.php?id=2")['code'] === 200);
+
+$form = form_values($admin->get("$base/admin_book.php?id=4")['body']);                   // admin opens the form (stale data from now on)
+$user->post("$base/pages/booking.php?id=4", ['csrf_token' => token($user, "$base/pages/booking.php?id=4"), 'id' => 4, 'type' => 'borrow', 'format' => 'paper', 'time' => '11:00', 'date' => $today, 'days' => 7]);
+$r = $admin->post("$base/admin_book.php?id=4", $form);                                     // ... and saves the old numbers
+$page = $user->get("$base/pages/book.php?id=4")['body'];
+check('T60', 'Admin saves a stale edit form while a reader borrows: the borrowed copy is not lost (2 left, not 3)', $r['code'] === 302 && strpos($page, '2 copies available') !== false);
+$noPaper = $form; unset($noPaper['paper']); $noPaper['csrf_token'] = token($admin, "$base/admin_book.php?id=4");
+$r = $admin->post("$base/admin_book.php?id=4", $noPaper);
+check('T61', 'Paper format cannot be removed while paper bookings are active', $r['code'] === 200 && strpos($r['body'], 'active paper bookings') !== false);
 
 echo "== Reviews and logout ==\n";
 $tr = token($user, "$base/pages/book.php?id=3");

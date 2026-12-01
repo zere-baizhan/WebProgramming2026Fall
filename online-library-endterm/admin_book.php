@@ -11,7 +11,7 @@ if ($editId && !$existing) render_error_page(404, 'Book not found', 'This book d
 $errors = [];
 $old = $existing ? [
     'title' => $existing['title'], 'author' => $existing['author'], 'genres' => $existing['genres'], 'year' => (string)$existing['publish_year'],
-    'country' => $existing['country'], 'pages' => (string)$existing['pages'], 'copies' => (string)$existing['copies'],
+    'country' => $existing['country'], 'pages' => (string)$existing['pages'], 'copies' => (string)((int)$existing['copies'] + held_copies((int)$existing['id'])),
     'paper' => (bool)$existing['has_paper'], 'ebook' => (bool)$existing['has_ebook'], 'audio' => (bool)$existing['has_audio'], 'description' => $existing['description'],
 ] : ['title' => '', 'author' => '', 'genres' => '', 'year' => '', 'country' => '', 'pages' => '', 'copies' => '1', 'paper' => true, 'ebook' => false, 'audio' => false, 'description' => ''];
 
@@ -30,19 +30,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'year'        => v_int($old['year'], 'Year', 1000, (int)date('Y')),
         'country'     => v_required($old['country'], 'Country') ?: (mb_strlen($old['country']) > 60 ? 'Country must have 60 characters or fewer.' : ''),
         'pages'       => v_int($old['pages'], 'Pages', 1, 5000),
-        'copies'      => v_int($old['copies'], 'Copies', 0, 999),
+        'copies'      => v_int($old['copies'], 'Total copies', 0, 999),
         'formats'     => (!$old['paper'] && !$old['ebook']) ? 'Choose at least one format.' : '',
         'description' => v_required($old['description'], 'Description') ?: (mb_strlen($old['description']) < 20 ? 'Description must have at least 20 characters.' : (mb_strlen($old['description']) > 2000 ? 'Description must have 2000 characters or fewer.' : '')),
     ]);
     if (!$errors) {
-        $id = save_book([
+        $res = save_book([
             'title' => $old['title'], 'author' => $old['author'], 'country' => $old['country'], 'genres' => $genreList,
             'year' => (int)$old['year'], 'pages' => (int)$old['pages'], 'copies' => $old['paper'] ? (int)$old['copies'] : 0,
             'paper' => $old['paper'] ? 1 : 0, 'ebook' => $old['ebook'] ? 1 : 0, 'audio' => $old['audio'] ? 1 : 0, 'description' => $old['description'],
         ], $existing ? (int)$existing['id'] : null);
-        log_action($existing ? 'book_update' : 'book_create', 'Book #' . $id . ' "' . $old['title'] . '"');
-        flash($existing ? 'Book updated' : 'Book added');
-        redirect('admin.php?tab=books');
+        if ($res['ok']) {
+            log_action($existing ? 'book_update' : 'book_create', 'Book #' . $res['id'] . ' "' . $old['title'] . '"');
+            flash($existing ? 'Book updated' : 'Book added');
+            redirect('admin.php?tab=books');
+        }
+        $errors[$res['field'] ?: 'title'] = $res['message'];
     }
 }
 
@@ -65,7 +68,7 @@ page_header(($existing ? 'Edit book' : 'Add book') . ' — Online Library', '', 
         </div>
         <div class="field-row">
           <div class="<?= field_class($errors, 'pages') ?>"><label for="a-pages">Pages <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-pages" name="pages" value="<?= e($old['pages']) ?>" aria-required="true" min="1" step="1"><?= field_error($errors, 'pages', 'a-pages') ?></div>
-          <div class="<?= field_class($errors, 'copies') ?>"><label for="a-copies">Free paper copies <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-copies" name="copies" value="<?= e($old['copies']) ?>" aria-required="true" min="0" step="1"><?= field_error($errors, 'copies', 'a-copies') ?></div>
+          <div class="<?= field_class($errors, 'copies') ?>"><label for="a-copies">Total paper copies <span class="req" aria-hidden="true">*</span></label><input type="number" id="a-copies" name="copies" value="<?= e($old['copies']) ?>" aria-required="true" min="0" step="1" aria-describedby="a-copies-hint"><p class="hint" id="a-copies-hint"><?= $existing ? 'Now on the shelf: ' . (int)$existing['copies'] . ', taken by readers: ' . held_copies((int)$existing['id']) . '.' : 'All copies the library owns.' ?></p><?= field_error($errors, 'copies', 'a-copies') ?></div>
         </div>
         <div class="<?= field_class($errors, 'formats') ?>" id="formats-field"><span class="label">Formats <span class="req" aria-hidden="true">*</span></span>
           <div class="check-group"><label class="check"><input type="checkbox" name="paper" value="1"<?= $old['paper'] ? ' checked' : '' ?>> Paper</label>

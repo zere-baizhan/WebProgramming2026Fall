@@ -147,12 +147,55 @@ function rating_text($rating, $count = 1): string
     return ((int)$count > 0 && (float)$rating > 0) ? number_format((float)$rating, 1) : 'New';
 }
 
-/** CREATE or UPDATE a book (with its genres) inside one transaction. $d: validated data. */
-function save_book(array $d, ?int $id): int
+/** Paper copies that are taken right now (held by Pending / Confirmed / Borrowed paper bookings). */
+function held_copies(int $bookId): int
+{
+    $st = db()->prepare("SELECT COUNT(*) FROM bookings WHERE book_id = ? AND format = 'paper' AND copy_held = 1");
+    $st->execute([$bookId]);
+    return (int)$st->fetchColumn();
+}
+
+/** Active (Pending / Confirmed / Borrowed) bookings of a book in one format. */
+function active_bookings_count(int $bookId, string $format): int
+{
+    $st = db()->prepare("SELECT COUNT(*) FROM bookings bk JOIN booking_statuses s ON s.id = bk.status_id
+                         WHERE bk.book_id = ? AND bk.format = ? AND s.name IN ('Pending','Confirmed','Borrowed')");
+    $st->execute([$bookId, $format]);
+    return (int)$st->fetchColumn();
+}
+
+/**
+ * CREATE or UPDATE a book (with its genres) inside one transaction. $d: validated data.
+ * $d['copies'] is the TOTAL number of paper copies the library owns. The free copies are recalculated
+ * inside the transaction (total − copies held by bookings), with the book row locked, so a booking made
+ * while the admin had the form open can never be overwritten by a stale number.
+ * Returns ['ok'=>true,'id'=>N] or ['ok'=>false,'field'=>..,'message'=>..].
+ */
+function save_book(array $d, ?int $id): array
 {
     $pdo = db();
     $pdo->beginTransaction();
     try {
+        $free = $d['copies'];
+        if ($id) {
+            $lock = $pdo->prepare('SELECT id FROM books WHERE id = ? FOR UPDATE');
+            $lock->execute([$id]);
+            if (!$lock->fetchColumn()) { $pdo->rollBack(); return ['ok' => false, 'field' => '', 'message' => 'This book no longer exists.']; }
+            if (!$d['paper'] && active_bookings_count($id, 'paper') > 0) {
+                $pdo->rollBack();
+                return ['ok' => false, 'field' => 'formats', 'message' => 'This book has active paper bookings. Finish or cancel them before removing the paper format.'];
+            }
+            if (!$d['ebook'] && active_bookings_count($id, 'ebook') > 0) {
+                $pdo->rollBack();
+                return ['ok' => false, 'field' => 'formats', 'message' => 'This book has active e-book bookings. Finish or cancel them before removing the e-book format.'];
+            }
+            $held = held_copies($id);
+            if ($d['paper'] && $d['copies'] < $held) {
+                $pdo->rollBack();
+                return ['ok' => false, 'field' => 'copies', 'message' => "$held copies are taken by readers right now, so the total cannot be lower than $held."];
+            }
+            $free = $d['paper'] ? $d['copies'] - $held : 0;
+        }
         $st = $pdo->prepare('SELECT id FROM authors WHERE name = ?');
         $st->execute([$d['author']]);
         $authorId = $st->fetchColumn();
@@ -164,11 +207,11 @@ function save_book(array $d, ?int $id): int
         }
         if ($id) {
             $pdo->prepare('UPDATE books SET author_id=?, title=?, publish_year=?, pages=?, description=?, has_paper=?, has_ebook=?, has_audio=?, copies=? WHERE id=?')
-                ->execute([$authorId, $d['title'], $d['year'], $d['pages'], $d['description'], $d['paper'], $d['ebook'], $d['audio'], $d['copies'], $id]);
+                ->execute([$authorId, $d['title'], $d['year'], $d['pages'], $d['description'], $d['paper'], $d['ebook'], $d['audio'], $free, $id]);
         } else {
             $pdo->prepare('INSERT INTO books (author_id, title, publish_year, pages, description, cover, has_paper, has_ebook, has_audio, copies, added_at)
                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())')
-                ->execute([$authorId, $d['title'], $d['year'], $d['pages'], $d['description'], 'default.svg', $d['paper'], $d['ebook'], $d['audio'], $d['copies']]);
+                ->execute([$authorId, $d['title'], $d['year'], $d['pages'], $d['description'], 'default.svg', $d['paper'], $d['ebook'], $d['audio'], $free]);
             $id = (int)$pdo->lastInsertId();
         }
         $pdo->prepare('DELETE FROM book_genres WHERE book_id = ?')->execute([$id]);
@@ -179,7 +222,7 @@ function save_book(array $d, ?int $id): int
             $pdo->prepare('INSERT IGNORE INTO book_genres (book_id, genre_id) VALUES (?, ?)')->execute([$id, (int)$gs->fetchColumn()]);
         }
         $pdo->commit();
-        return $id;
+        return ['ok' => true, 'id' => $id];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         throw $e;
@@ -201,6 +244,22 @@ function delete_book(int $id): string
 /* =====================================================================
    USERS
    ===================================================================== */
+
+/** Brute-force protection: too many failed logins for this email (or from this IP) in the last 5 minutes.
+    Counted from activity_log, so clearing cookies or opening a new browser does not reset it. */
+const LOGIN_MAX_FAILS_PER_EMAIL = 5;
+const LOGIN_MAX_FAILS_PER_IP = 20;
+function login_locked(string $email, string $ip): bool
+{
+    $st = db()->prepare("SELECT
+            SUM(details = ?) AS by_email,
+            SUM(ip = ?)      AS by_ip
+        FROM activity_log
+        WHERE action = 'login_failed' AND created_at > NOW() - INTERVAL 5 MINUTE");
+    $st->execute(['Failed login for ' . strtolower(trim($email)), $ip]);
+    $r = $st->fetch();
+    return (int)$r['by_email'] >= LOGIN_MAX_FAILS_PER_EMAIL || (int)$r['by_ip'] >= LOGIN_MAX_FAILS_PER_IP;
+}
 
 function find_user_by_email(string $email): ?array
 {
