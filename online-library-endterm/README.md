@@ -49,7 +49,7 @@ Passwords are stored only as bcrypt hashes (`password_hash`) in the database.
 | JavaScript | `js/` — live validation, dynamic catalog, expand/collapse block, booking form logic (borrow ↔ reserve, return date), toasts, confirmation dialogs, dashboard chart |
 | AJAX / JSON | `api/books.php`, `api/reviews.php`, `api/booking_cancel.php`, `api/booking_status.php`, `api/check_email.php`, `api/stats.php` — loading indicator, empty result and error states |
 | Security | See `docs/SECURITY_REPORT.md` |
-| Testing | `tests/run_tests.php` (55 automated checks) and `docs/TEST_CASES.md` |
+| Testing | `tests/run_tests.php` (58 automated checks) and `docs/TEST_CASES.md` |
 | Project explanation | `docs/PROJECT_OVERVIEW.md` (in Russian): architecture, database, scenarios, demo plan |
 
 ## 5. Project structure

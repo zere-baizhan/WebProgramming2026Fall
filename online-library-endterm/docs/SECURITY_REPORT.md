@@ -17,7 +17,7 @@ All of them were removed by moving the logic to PHP + MySQL.
 |--------|----------------|-------|
 | **SQL injection** | PDO with real prepared statements (`ATTR_EMULATE_PREPARES = false`); user input is never concatenated into SQL; `ORDER BY` uses a whitelist (`sort` → fixed SQL fragment); `LIKE` wildcards are escaped | `includes/queries.php`, `includes/bootstrap.php` |
 | **XSS** | Every output goes through `e()` = `htmlspecialchars(ENT_QUOTES)`; JavaScript escapes with `Lib.esc()` before `innerHTML`; names are restricted to letters; `X-Content-Type-Options` header | `includes/bootstrap.php`, `js/main.js` |
-| **Weak passwords storage** | `password_hash()` (bcrypt) and `password_verify()`; rehash when the algorithm changes; min length 8, max 72 | `login.php`, `register.php`, `profile.php` |
+| **Weak passwords storage** | `password_hash()` (bcrypt) and `password_verify()`; rehash when the algorithm changes; password policy: at least 8 characters (max 72), an uppercase and a lowercase letter, a digit, a special symbol, no spaces (checked in PHP and live in JS) | `login.php`, `register.php`, `profile.php` |
 | **Session fixation / hijacking** | `session_regenerate_id(true)` on login and password change; cookie flags `HttpOnly`, `SameSite=Lax` (`Secure` on HTTPS); idle timeout 2 h; full destroy on logout | `includes/bootstrap.php` |
 | **CSRF** | Random token in the session; hidden field in every POST form and `X-CSRF-Token` header for fetch(); compared with `hash_equals`; logout is a POST request | `csrf_*()` functions, all forms |
 | **Broken access control** | `require_login()` / `require_admin()` at the top of every protected page and API on the **server**; role is re-read from the DB for each request | `includes/bootstrap.php` |
@@ -44,4 +44,4 @@ non-existing user separately. In a production system a single generic message wo
 | IDOR | foreign booking confirmation / cancel | 404 / 403 |
 | Logout by link | `GET logout.php` | Nothing happens |
 
-Result: **55 of 55 automated checks passed.**
+Result: **58 of 58 automated checks passed.**

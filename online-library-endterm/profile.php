@@ -108,7 +108,7 @@ page_header('My profile — Online Library');
         <h2>Change password</h2>
         <div class="form-alert" role="alert"></div>
         <div class="<?= field_class($errors, 'current') ?>"><label for="p-current">Current password <span class="req" aria-hidden="true">*</span></label><input type="password" id="p-current" name="current" autocomplete="current-password" aria-required="true"><?= field_error($errors, 'current', 'p-current') ?></div>
-        <div class="<?= field_class($errors, 'new') ?>"><label for="p-new">New password <span class="req" aria-hidden="true">*</span></label><input type="password" id="p-new" name="new" autocomplete="new-password" aria-required="true" maxlength="72"><p class="hint">At least 8 characters.</p><?= field_error($errors, 'new', 'p-new') ?></div>
+        <div class="<?= field_class($errors, 'new') ?>"><label for="p-new">New password <span class="req" aria-hidden="true">*</span></label><input type="password" id="p-new" name="new" autocomplete="new-password" aria-required="true" maxlength="72" aria-describedby="new-password-rules"><ul class="pw-rules" id="new-password-rules" aria-live="polite"><li>At least 8 characters, an uppercase and a lowercase letter, a digit and a special symbol, no spaces.</li></ul><?= field_error($errors, 'new', 'p-new') ?></div>
         <div class="<?= field_class($errors, 'confirm') ?>"><label for="p-confirm">Confirm new password <span class="req" aria-hidden="true">*</span></label><input type="password" id="p-confirm" name="confirm" autocomplete="new-password" aria-required="true" maxlength="72"><?= field_error($errors, 'confirm', 'p-confirm') ?></div>
         <button class="btn btn-primary" type="submit">CHANGE PASSWORD</button>
       </form>

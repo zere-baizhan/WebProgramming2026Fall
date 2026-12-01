@@ -23,10 +23,39 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Please enter a valid email (for example student@email.com).';
     return '';
   };
+  /* Password policy (the same rules as v_password() in PHP). */
+  V.passwordRules = [
+    { key: 'length',  text: 'At least 8 characters',            test: function (v) { return Array.from(v).length >= 8; } },
+    { key: 'upper',   text: 'One uppercase letter (A–Z)',        test: function (v) { return /\p{Lu}/u.test(v); } },
+    { key: 'lower',   text: 'One lowercase letter (a–z)',        test: function (v) { return /\p{Ll}/u.test(v); } },
+    { key: 'digit',   text: 'One digit (0–9)',                   test: function (v) { return /\d/.test(v); } },
+    { key: 'special', text: 'One special symbol (! @ # $ % …)',  test: function (v) { return /[^\p{L}\p{N}\s]/u.test(v); } },
+    { key: 'space',   text: 'No spaces',                         test: function (v) { return v !== '' && !/\s/.test(v); } }
+  ];
   V.password = function (value) {
     if (!value) return 'Password is required.';
-    if (value.length < 8) return 'Password is too short — use at least 8 characters.';
-    return '';
+    var len = Array.from(value).length;
+    if (len < 8) return 'Password is too short — use at least 8 characters.';
+    if (len > 72) return 'Password must have 72 characters or fewer.';
+    if (/\s/.test(value)) return 'Password must not contain spaces.';
+    var names = { upper: 'an uppercase letter', lower: 'a lowercase letter', digit: 'a digit', special: 'a special symbol (e.g. ! @ # $ %)' };
+    var missing = V.passwordRules.filter(function (r) { return names[r.key] && !r.test(value); }).map(function (r) { return names[r.key]; });
+    return missing.length ? 'Password must contain ' + missing.join(', ') + '.' : '';
+  };
+  /* Live checklist: every rule in the <ul> gets ticked while the user types. */
+  V.bindPasswordRules = function (input, list) {
+    if (!input || !list) return;
+    list.innerHTML = V.passwordRules.map(function (r) { return '<li data-rule="' + r.key + '">' + r.text + '</li>'; }).join('');
+    function update() {
+      V.passwordRules.forEach(function (r) {
+        var li = list.querySelector('[data-rule="' + r.key + '"]');
+        var ok = r.test(input.value);
+        li.classList.toggle('ok', ok);
+        li.setAttribute('aria-label', r.text + (ok ? ' — done' : ' — missing'));
+      });
+    }
+    input.addEventListener('input', update);
+    update();
   };
   V.confirm = function (value, original) {
     if (!value) return 'Please confirm your password.';

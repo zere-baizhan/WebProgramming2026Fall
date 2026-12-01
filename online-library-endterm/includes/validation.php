@@ -25,12 +25,19 @@ function v_email(string $v): string
     return '';
 }
 
+/** Password policy: at least 8 characters (72 max — bcrypt limit), no spaces, at least one uppercase letter, one lowercase letter, one digit and one special symbol. */
 function v_password(string $v): string
 {
     if ($v === '') return 'Password is required.';
-    if (strlen($v) < 8) return 'Password is too short — use at least 8 characters.';
+    if (mb_strlen($v) < 8) return 'Password is too short — use at least 8 characters.';
     if (strlen($v) > 72) return 'Password must have 72 characters or fewer.';
-    return '';
+    if (preg_match('/\s/u', $v)) return 'Password must not contain spaces.';
+    $missing = [];
+    if (!preg_match('/\p{Lu}/u', $v)) $missing[] = 'an uppercase letter';
+    if (!preg_match('/\p{Ll}/u', $v)) $missing[] = 'a lowercase letter';
+    if (!preg_match('/\d/', $v)) $missing[] = 'a digit';
+    if (!preg_match('/[^\p{L}\p{N}\s]/u', $v)) $missing[] = 'a special symbol (e.g. ! @ # $ %)';
+    return $missing ? 'Password must contain ' . implode(', ', $missing) . '.' : '';
 }
 
 function v_confirm(string $v, string $original): string

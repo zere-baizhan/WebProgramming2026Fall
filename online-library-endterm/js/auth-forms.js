@@ -22,6 +22,7 @@
   if (regForm) {
     V.liveClear(regForm);
     var f = regForm.elements, timer;
+    V.bindPasswordRules(f.password, document.getElementById('password-rules'));
 
     // live check of the email (AJAX request to api/check_email.php)
     f.email.addEventListener('input', function () {

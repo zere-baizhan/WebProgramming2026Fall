@@ -623,3 +623,10 @@ tbody tr:hover { background: #f3f5fa; }
 .btn:not(.btn-primary):not(.btn-danger) { border-color: var(--yellow); }
 .feature { background: var(--tan-light); box-shadow: none; border-top-color: var(--yellow); }
 .panel { border-top-color: var(--yellow); }
+
+/* password checklist (register / change password) */
+.pw-rules { list-style: none; margin: 8px 2px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; font-size: .92rem; color: var(--muted); }
+.pw-rules li::before { content: "○"; display: inline-block; width: 1.2em; color: var(--muted); }
+.pw-rules li.ok { color: var(--ok); }
+.pw-rules li.ok::before { content: "✓"; color: var(--ok); font-weight: 700; }
+@media (max-width: 640px) { .pw-rules { grid-template-columns: 1fr; } }

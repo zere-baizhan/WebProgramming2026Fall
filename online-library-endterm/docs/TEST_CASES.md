@@ -1,7 +1,7 @@
 # Test cases — Online Library
 
 All cases were executed on a fresh import of `schema.sql` + `seed.sql`.
-Cases marked **auto** are run by `php tests/run_tests.php <url>` (55 checks, all passed); cases marked **manual** are done in the browser (JavaScript).
+Cases marked **auto** are run by `php tests/run_tests.php <url>` (58 checks, all passed); cases marked **manual** are done in the browser (JavaScript).
 
 | ID | Type | Area | Steps | Expected result | Result |
 |----|------|------|-------|-----------------|--------|
@@ -45,6 +45,9 @@ Cases marked **auto** are run by `php tests/run_tests.php <url>` (55 checks, all
 | TC38 | manual | JS: admin | Change a booking status in the select | Badge updates, toast message; on a server error the old value is restored | Pass |
 | TC39 | manual | Responsive | Open the site at 390 px width | Menu becomes a burger, no horizontal scrolling on any page | Pass |
 | TC40 | boundary | Registration | Phone `+7 (700) 000 - 00 - 00 - 00` (more than 25 characters) | Validation message "Phone number is too long", no server error (auto T55) | Pass |
+| TC41 | invalid | Registration (password policy) | Password `passwd12` (no uppercase letter, no special symbol) | "Password must contain an uppercase letter, a special symbol…" (auto T56); the checklist under the field shows what is missing (manual) | Pass |
+| TC42 | invalid | Registration (password policy) | Password `Pa ss1w!` | "Password must not contain spaces." (auto T57) | Pass |
+| TC43 | boundary | Registration (password policy) | Password `Pass1w!` (7 characters, all other rules met) | "Password is too short — use at least 8 characters." (auto T58) | Pass |
 
 ## Errors and edge cases handled (explanations)
 1. **Last paper copy requested twice at the same time.** `create_booking()` runs in a transaction and locks the book row with `SELECT … FOR UPDATE`, so the second request waits, sees `copies = 0` and is refused with a message instead of creating a negative stock.

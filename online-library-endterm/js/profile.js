@@ -34,6 +34,7 @@
     if (!ok) e.preventDefault();
   });
 
+  V.bindPasswordRules(passForm.elements.new, document.getElementById('new-password-rules'));
   passForm.addEventListener('submit', function (e) {
     V.clearForm(passForm);
     var f = passForm.elements;

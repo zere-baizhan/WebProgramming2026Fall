@@ -51,18 +51,28 @@ check('T01', 'Empty registration form is rejected with messages', $r['code'] ===
 $r = $guest->post("$base/register.php", ['csrf_token' => $t, 'firstName' => 'Test', 'lastName' => 'User', 'email' => 'student@', 'password' => 'short', 'confirm' => 'other']);
 check('T02', 'Invalid email, short password and mismatching confirmation', strpos($r['body'], 'valid email') !== false && strpos($r['body'], 'too short') !== false && strpos($r['body'], 'do not match') !== false);
 
-$r = $guest->post("$base/register.php", ['csrf_token' => $t, 'firstName' => '<script>alert(1)</script>', 'lastName' => 'User', 'email' => $email, 'password' => 'password1', 'confirm' => 'password1']);
+$r = $guest->post("$base/register.php", ['csrf_token' => $t, 'firstName' => '<script>alert(1)</script>', 'lastName' => 'User', 'email' => $email, 'password' => 'Pass1wd!', 'confirm' => 'Pass1wd!']);
 check('T03', 'HTML/script in the name field is rejected (XSS input validation)', strpos($r['body'], 'can contain only letters') !== false);
 
-$r = $guest->post("$base/register.php", ['csrf_token' => $t, 'firstName' => 'Test', 'lastName' => 'User', 'email' => 'demo@library.kz', 'password' => 'password1', 'confirm' => 'password1']);
+$r = $guest->post("$base/register.php", ['csrf_token' => $t, 'firstName' => 'Test', 'lastName' => 'User', 'email' => 'demo@library.kz', 'password' => 'Pass1wd!', 'confirm' => 'Pass1wd!']);
 check('T04', 'Registration with an already used email is rejected', strpos($r['body'], 'already exists') !== false);
 
-$r = $user->post("$base/register.php", ['csrf_token' => token($user, "$base/register.php"), 'firstName' => 'Test', 'lastName' => 'User', 'email' => $email, 'password' => 'password1', 'confirm' => 'password1']);
+$r = $user->post("$base/register.php", ['csrf_token' => token($user, "$base/register.php"), 'firstName' => 'Test', 'lastName' => 'User', 'email' => $email, 'password' => 'Pass1wd!', 'confirm' => 'Pass1wd!']);
 check('T05', 'Valid registration creates the account and logs in (redirect to home)', $r['code'] === 302 && strpos($r['loc'], 'index.php') !== false, "HTTP {$r['code']} {$r['loc']}");
 
 $phoneCase = ['csrf_token' => $t, 'firstName' => 'Test', 'lastName' => 'User', 'email' => 'phone' . time() . '@example.com', 'password' => 'Pass1wd!', 'confirm' => 'Pass1wd!', 'phone' => '+7 (700) 000 - 00 - 00 - 00'];
 $r = $guest->post("$base/register.php", $phoneCase);
 check('T55', 'Too long phone number gives a validation message, not a server error (boundary)', $r['code'] === 200 && strpos($r['body'], 'Phone number is too long') !== false, "HTTP {$r['code']}");
+
+$weak = ['csrf_token' => $t, 'firstName' => 'Test', 'lastName' => 'User', 'email' => 'weak' . time() . '@example.com', 'password' => 'passwd12', 'confirm' => 'passwd12'];
+$r = $guest->post("$base/register.php", $weak);
+check('T56', 'Weak password (no uppercase letter, no special symbol) is rejected', $r['code'] === 200 && strpos($r['body'], 'an uppercase letter') !== false && strpos($r['body'], 'a special symbol') !== false, "HTTP {$r['code']}");
+
+$r = $guest->post("$base/register.php", array_merge($weak, ['password' => 'Pa ss1w!', 'confirm' => 'Pa ss1w!']));
+check('T57', 'Password with a space is rejected', strpos($r['body'], 'must not contain spaces') !== false);
+
+$r = $guest->post("$base/register.php", array_merge($weak, ['password' => 'Pass1w!', 'confirm' => 'Pass1w!']));
+check('T58', 'Password of 7 characters is rejected (boundary: minimum 8)', strpos($r['body'], 'too short') !== false);
 
 $r = login($other, $base, 'demo@library.kz', 'wrongpass');
 check('T06', 'Login with a wrong password shows an error', strpos($r['body'], 'Incorrect password') !== false);
